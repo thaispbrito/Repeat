@@ -10,11 +10,10 @@ def first_uncommon(matrix, n):
             else:
                 freq_map[char] = 1
 
-    for letter in freq_map:
-        if freq_map[letter] == (n - 1):
-            return letter
-
-    return matrix[0][0]
+    for letters in matrix:
+        for char in letters:
+            if freq_map[char] < n:
+                return char
 
 
 matrix_1 = (
