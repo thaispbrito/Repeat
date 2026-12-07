@@ -1,6 +1,21 @@
 def first_uncommon(matrix, n):
-    # Your implementation here!
-    pass
+
+    freq_map = {}
+
+    for letters in matrix:
+        for char in letters:
+
+            if char in freq_map:
+                freq_map[char] += 1
+            else:
+                freq_map[char] = 1
+
+    for letter in freq_map:
+        if freq_map[letter] == (n - 1):
+            return letter
+
+    return matrix[0][0]
+
 
 matrix_1 = (
     ('u','e','r','e', ' ', 'e'),
